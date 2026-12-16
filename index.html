@@ -104,6 +104,7 @@ footer{background:#0b3b2c;color:#cfe0d6;text-align:center;padding:22px;font-size
 <p class="c">شعبة المكتبة – كلية البوليتكنك الناصرية</p>
 </div></section>
 <footer>© شعبة المكتبة – كلية البوليتكنك الناصرية – الجامعة التقنية الجنوبية</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
 var lists=document.getElementById('lists'),q=document.getElementById('q'),cats=[];
@@ -123,8 +124,13 @@ function filter(){var k=norm(q.value.trim());
 cats.forEach(function(c){var hit=0;c.items.forEach(function(i){var ok=!k||i.k.indexOf(k)>-1;i.li.style.display=ok?'':'none';if(ok)hit++;});
 if(!k){c.d.style.display='';c.d.open=false;}else{c.d.style.display=hit?'':'none';c.d.open=hit>0;}});}
 q.addEventListener('input',filter);
-fetch('books.txt',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();})
-.then(function(t){render(parse(t));}).catch(function(){msg('تعذّر تحميل قائمة الكتب.');});
+function loadTxt(){return fetch('books.txt',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){return parse(t);});}
+function loadXlsx(){if(!window.XLSX)return Promise.reject();return fetch('books.xlsx',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(buf){
+var wb=XLSX.read(buf,{type:'array'});var hdr=/^(اسم الكتاب|اسم|عنوان الكتاب|العنوان|الكتاب|الكتب|title|book|name|book name|book title)$/i;
+return wb.SheetNames.map(function(sn){var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});var items=[];
+rows.forEach(function(r){var v='';for(var j=0;j<r.length;j++){var c=String(r[j]).trim();if(c&&!/^[\d\s.]+$/.test(c)){v=c;break;}}
+if(!v)return;if(items.length===0&&hdr.test(v))return;items.push(v);});return {name:sn,items:items};});});}
+loadXlsx().catch(loadTxt).then(render).catch(function(){msg('تعذّر تحميل قائمة الكتب.');});
 })();
 </script>
 </body>
