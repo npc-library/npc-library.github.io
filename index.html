@@ -56,6 +56,12 @@ section:nth-of-type(even) .note{background:var(--card)}
 .btn{display:inline-block;padding:5px 16px;border-radius:99px;background:#114d3a;color:#fff;text-decoration:none;font-size:.88rem}
 p.c{text-align:center;margin:6px 0}
 .mute{color:var(--mute);font-size:.9rem}
+.search{width:100%;padding:12px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:14px}
+details.cat{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:2px 16px}
+details.cat summary{cursor:pointer;color:var(--head);font-weight:700;padding:10px 0}
+.n{color:var(--gold);font-size:.85rem;margin-inline-start:8px}
+details.cat ol{margin:0 0 10px;padding-inline-start:26px}
+details.cat li{padding:3px 0}
 footer{background:#0b3b2c;color:#cfe0d6;text-align:center;padding:22px;font-size:.85rem}
 </style>
 </head>
@@ -90,17 +96,36 @@ footer{background:#0b3b2c;color:#cfe0d6;text-align:center;padding:22px;font-size
 </div></section>
 <section id="books"><div class="in">
 <div class="head"><span class="eyebrow">المصادر</span><h2>الكتب والمصادر</h2><i></i></div>
-<div class="grid">
-<div class="box"><b>الحاسبات</b><a class="btn" href="#">فتح المجلد</a></div>
-<div class="box"><b>الشبكات</b><a class="btn" href="#">فتح المجلد</a></div>
-<div class="box"><b>البرمجيات</b><a class="btn" href="#">فتح المجلد</a></div>
-<div class="box"><b>بحوث الكلية</b><a class="btn" href="#">فتح المجلد</a></div>
-</div>
+<input id="q" class="search" type="search" placeholder="ابحث باسم الكتاب…" aria-label="بحث">
+<div id="lists"><p class="c mute">جارٍ تحميل قائمة الكتب…</p></div>
 </div></section>
 <section id="contact"><div class="in">
 <div class="head"><span class="eyebrow">للمراسلة</span><h2>تواصل معنا</h2><i></i></div>
 <p class="c">شعبة المكتبة – كلية البوليتكنك الناصرية</p>
 </div></section>
 <footer>© شعبة المكتبة – كلية البوليتكنك الناصرية – الجامعة التقنية الجنوبية</footer>
+<script>
+(function(){
+var lists=document.getElementById('lists'),q=document.getElementById('q'),cats=[];
+function norm(s){return s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');}
+function msg(t){lists.textContent='';var p=document.createElement('p');p.className='c mute';p.textContent=t;lists.appendChild(p);}
+function parse(t){var out=[],cur=null;t.split(/\r?\n/).forEach(function(l){l=l.trim();if(!l||l.indexOf('//')===0)return;
+if(l.indexOf('##')===0){cur={name:l.replace(/^#+\s*/,''),items:[]};out.push(cur);}else if(cur){cur.items.push(l);}});return out;}
+function render(data){lists.textContent='';cats=[];
+data.forEach(function(c){var d=document.createElement('details');d.className='cat';
+var s=document.createElement('summary');s.appendChild(document.createTextNode(c.name));
+var n=document.createElement('span');n.className='n';n.textContent='('+c.items.length+')';s.appendChild(n);d.appendChild(s);
+var items=[];
+if(c.items.length){var ol=document.createElement('ol');c.items.forEach(function(b){var li=document.createElement('li');li.textContent=b;ol.appendChild(li);items.push({li:li,k:norm(b)});});d.appendChild(ol);}
+else{var p=document.createElement('p');p.className='mute';p.textContent='لم تُضف كتب لهذا القسم بعد.';d.appendChild(p);}
+lists.appendChild(d);cats.push({d:d,items:items});});}
+function filter(){var k=norm(q.value.trim());
+cats.forEach(function(c){var hit=0;c.items.forEach(function(i){var ok=!k||i.k.indexOf(k)>-1;i.li.style.display=ok?'':'none';if(ok)hit++;});
+if(!k){c.d.style.display='';c.d.open=false;}else{c.d.style.display=hit?'':'none';c.d.open=hit>0;}});}
+q.addEventListener('input',filter);
+fetch('books.txt',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();})
+.then(function(t){render(parse(t));}).catch(function(){msg('تعذّر تحميل قائمة الكتب.');});
+})();
+</script>
 </body>
 </html>
