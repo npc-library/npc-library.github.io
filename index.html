@@ -85,6 +85,10 @@ footer b{color:var(--gold)}
 .book .foot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:#d8e2dd}
 .book .foot .copies{margin:0;white-space:nowrap}
 .btn[hidden],.filters[hidden]{display:none}
+.tree .u{flex:1 1 140px;max-width:100%}
+.tree .u .n{display:block;background:rgba(201,162,39,.18);font-weight:700}
+.tree .u ul{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--ivory)}
+.tree .u li{padding:2px 0}
 </style>
 </head>
 <body>
@@ -197,12 +201,17 @@ function parseWorkbook(X,wb){
 
 /* ===== نصوص قابلة للتعديل ===== */
 const INFO=[
- {t:'الرؤية',html:'<p>اكتب هنا رؤية شعبة المكتبة.</p>'},
- {t:'الرسالة',html:'<p>اكتب هنا رسالة شعبة المكتبة.</p>'},
- {t:'الأهداف',html:'<ul><li>الهدف الأول</li><li>الهدف الثاني</li><li>الهدف الثالث</li></ul>'},
- {t:'قوانين وتعليمات المكتبة',html:'<ul><li>التعليمة الأولى</li><li>التعليمة الثانية</li><li>التعليمة الثالثة</li></ul>'}
+ {t:'الرؤية',html:'<p>نسعى إلى تقديم خدمات مكتبية ومعلوماتية حديثة تواكب التطور التقني وتلبّي تطلعات طلبة الكلية وباحثيها.</p>'},
+ {t:'الرسالة',html:'<p>نوفّر الكتب والمراجع الورقية والإلكترونية وننظّمها بدقة، ونهيّئ بيئة دراسية مناسبة تعين الطلبة والتدريسيين في مسيرتهم العلمية.</p>'},
+ {t:'الأهداف',html:'<ul><li>توفير الكتب المنهجية والمساعدة والمراجع التي تحتاجها أقسام الكلية العلمية.</li><li>تصنيف مقتنيات المكتبة وفهرستها بما يتيح للطالب والباحث الوصول إلى الكتاب المطلوب بسرعة.</li><li>تفعيل البحث الرقمي في قاعة المكتبة الإلكترونية وتدريب الطلبة على استخدام المصادر الإلكترونية.</li><li>حفظ مشاريع تخرج الطلبة وتنظيمها وإتاحتها للاستفادة منها داخل المكتبة.</li><li>إرشاد الطلبة مباشرةً إلى آلية الاستعارة وحثّهم على الالتزام بضوابط المكتبة.</li></ul>'},
+ {t:'قوانين وتعليمات المكتبة',html:'<ul><li>الالتزام بالهدوء التام داخل قاعة المطالعة وقاعة المكتبة الإلكترونية.</li><li>الحفاظ على الكتب والمراجع وعدم الكتابة عليها أو تمزيق صفحاتها.</li><li>إرجاع الكتب المستعارة في موعدها المحدد تجنباً للغرامات أو إيقاف الإعارة.</li><li>عدم إخراج المراجع والدوريات ومشاريع التخرج من قاعة المطالعة.</li><li>إبراز الهوية الجامعية أو هوية المكتبة عند طلب الاستعارة.</li></ul>'}
 ];
-const ORG={top:['عمادة الكلية','معاون العميد للشؤون العلمية'],head:'مسؤول شعبة المكتبة: م.م. نور فليح حسن',units:['وحدة الفهرسة والتصنيف','وحدة الإعارة','وحدة المكتبة الإلكترونية والأطاريح']};
+const ORG={chain:['عميد كلية البوليتكنك / الناصرية','معاون العميد للشؤون العلمية','مسؤول شعبة المكتبة'],units:[
+ {t:'الإدارة والمتابعة',items:['البريد الرسمي','الإحصائيات','متابعة القاعات']},
+ {t:'التنظيم والفهرسة',items:['التزويد والاستلام','الفهرسة والتصنيف','الجرد السنوي']},
+ {t:'الإعارة والمطالعة',items:['الإعارة الخارجية','المراجع ومشاريع التخرج','براءة الذمة']},
+ {t:'المكتبة الإلكترونية',items:['قاعة الحاسبات','الفهرس الإلكتروني','المصادر الرقمية']}
+]};
 const FILE='books.xlsx',PAGE=24;
 
 const $=id=>document.getElementById(id);
@@ -270,7 +279,7 @@ function openBook(i){
 }
 $('infoTiles').innerHTML=INFO.map((x,i)=>`<button class="tile" data-i="${i}">${x.t}</button>`).join('');
 $('infoTiles').onclick=e=>{const t=e.target.closest('.tile');if(t){const x=INFO[t.dataset.i];open(`<h2>${x.t}</h2>${x.html}`)}};
-$('orgBtn').onclick=()=>open(`<h2>الهيكل التنظيمي للمكتبة</h2><div class="tree">${ORG.top.map(t=>`<div class="n">${esc(t)}</div><div class="l"></div>`).join('')}<div class="n hot">${esc(ORG.head)}</div><div class="l"></div><div class="kids">${ORG.units.map(u=>`<div class="n">${esc(u)}</div>`).join('')}</div></div>`);
+$('orgBtn').onclick=()=>open(`<h2>الهيكل التنظيمي للمكتبة</h2><div class="tree">${ORG.chain.map((t,i)=>`<div class="n${i===ORG.chain.length-1?' hot':''}">${esc(t)}</div><div class="l"></div>`).join('')}<div class="kids">${ORG.units.map(u=>`<div class="u"><div class="n">${esc(u.t)}</div><ul>${u.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
 
 $('file').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
