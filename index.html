@@ -172,13 +172,50 @@ header.top .sub{color:#c3e3d8}
 /* ===== شعارات أكبر ودقة أعلى ===== */
 header.top .logos img{height:150px;width:auto;max-width:27%;object-fit:contain;image-rendering:auto}
 @media(max-width:480px){header.top .wrap{padding:0 12px}header.top .logos img{height:88px;max-width:26%}header.top .logos{gap:8px}}
+
+/* ===== ترويسة شبكية ثابتة: الجامعة يمين، الكلية يسار ===== */
+header.top{--logo:88px;padding:22px 0}
+header.top .logos{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,3vw,40px);justify-content:stretch}
+header.top .logos img{height:var(--logo);width:var(--logo);max-width:none;object-fit:contain}
+header.top .center{min-width:0}
+@media(min-width:700px){header.top{--logo:128px;padding:28px 0}header.top .gov{font-size:24px}header.top h1{font-size:40px}header.top .sub{font-size:18px}}
+/* ===== مقاسات لشاشات اللابتوب والكمبيوتر ===== */
+@media(min-width:1000px){
+ header.top{--logo:168px;padding:34px 0}
+ header.top .gov{font-size:30px}
+ header.top h1{font-size:52px;margin:12px 0 6px}
+ header.top .sub{font-size:21px}
+ body{font-size:18px}
+ .wrap{max-width:1280px;padding:0 36px}
+ section{margin:52px 0}
+ h2{font-size:30px;margin-bottom:24px}
+ .notice,.place{padding:26px 30px;font-size:19px}
+ .tile{font-size:20px;padding:30px 16px}
+ .search{font-size:20px;padding:22px 26px}
+ .stat{padding:28px 16px}
+ .stat strong{font-size:44px}
+ .chip{font-size:17px}
+ .books{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+ .book{padding:26px}
+ .book h3{font-size:20px}
+ .video{max-width:1000px;margin:0 auto}
+ .box{max-width:800px;padding:34px 32px}
+ footer{font-size:18px;padding:38px 16px}
+}
+@media(min-width:1500px){
+ header.top{--logo:190px}
+ header.top .gov{font-size:34px}
+ header.top h1{font-size:58px}
+ body{font-size:19px}
+ .wrap{max-width:1440px}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <div class="logos">
-      <img id="lg1" alt="شعار الكلية">
+      <img id="lg2" alt="شعار الجامعة التقنية الجنوبية">
       <div class="center">
         <div class="gov">وزارة التعليم العالي والبحث العلمي</div>
         <div class="gov">الجامعة التقنية الجنوبية</div>
@@ -186,7 +223,7 @@ header.top .logos img{height:150px;width:auto;max-width:27%;object-fit:contain;i
         <h1>شعبة المكتبة</h1>
         <p class="sub">فهرس الكتب والأطاريح الجامعية</p>
       </div>
-      <img id="lg2" alt="شعار الجامعة التقنية الجنوبية">
+      <img id="lg1" alt="شعار الكلية">
     </div>
   </div>
 </header>
