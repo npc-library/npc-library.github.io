@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>شعبة المكتبة - كلية البوليتكنك الناصرية</title>
 <meta name="description" content="فهرس الكتب والأطاريح الجامعية - شعبة المكتبة، كلية البوليتكنك الناصرية، الجامعة التقنية الجنوبية">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{--g1:#072b25;--g2:#0c3f37;--gold:#c9a227;--ivory:#f6f1e1;--glass:rgba(12,63,55,.55);--line:rgba(201,162,39,.45)}
@@ -135,20 +135,55 @@ footer div{margin:8px 0}
 .tree .kids{gap:14px;padding-top:18px}
 .tree .u ul{margin-top:12px}
 .tree .u li{padding:5px 0}
+
+/* ===== ترويسة كبيرة وواضحة ===== */
+.govbox{text-align:center;margin-bottom:22px}
+.gov{font-size:clamp(20px,5.4vw,30px);font-weight:800;color:#fff;line-height:1.6;margin:0 0 4px}
+.badge{font-size:clamp(17px,4.4vw,24px);font-weight:800;padding:8px 32px;margin-top:10px}
+.logos img{height:96px;max-width:26%}
+.logos h1{margin:0 0 6px}
+/* ===== الهيكل التنظيمي بحدود واضحة ===== */
+.tree>.n{display:block;max-width:400px;margin:0 auto;border:2px solid var(--gold);background:rgba(7,43,37,.9);border-radius:12px;padding:13px 20px;font-weight:700}
+.tree>.n.hot{background:var(--gold);color:#241c00;font-weight:800}
+.tree .l{position:relative;width:2px;height:28px;background:var(--gold);margin:0 auto}
+.tree .l::after{content:"";position:absolute;bottom:-2px;left:50%;margin-left:-7px;border:7px solid transparent;border-top:9px solid var(--gold);border-bottom:0}
+.tree .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:2px solid var(--gold);padding-top:24px;margin-top:0}
+.tree .u{border:2px solid var(--gold);border-radius:14px;overflow:hidden;background:rgba(12,63,55,.65);max-width:100%;flex:none}
+.tree .u .n{display:block;border:0;border-radius:0;background:var(--gold);color:#241c00;font-weight:800;padding:11px 10px;min-width:0;margin:0}
+.tree .u ul{margin:0;padding:0;list-style:none}
+.tree .u li{padding:11px 12px;border-top:1px solid var(--line);font-size:15px}
+.tree .u li:first-child{border-top:0}
+
+/* ===== ترويسة رسمية بخط الأوامر الإدارية ===== */
+header.top{background:#f6f1e1;border-bottom:5px solid var(--gold);border-radius:0 0 26px 26px;padding:24px 0 22px;margin-bottom:8px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+header.top .logos{align-items:center;gap:10px}
+header.top .logos img{height:104px;max-width:24%;object-fit:contain}
+header.top .center{flex:1;text-align:center}
+header.top .gov{font-family:Amiri,"Traditional Arabic","Simplified Arabic",serif;font-weight:700;font-size:clamp(14px,3.9vw,23px);color:#072b25;line-height:1.75;margin:0}
+header.top h1{font-family:Amiri,"Traditional Arabic","Simplified Arabic",serif;font-weight:700;font-size:clamp(25px,6.8vw,40px);color:#072b25;margin:8px 0 4px;line-height:1.4}
+header.top .sub{color:#7a5d00;font-size:clamp(13px,3.2vw,17px);font-weight:600;margin:0}
+@media(max-width:480px){header.top .logos img{height:62px;max-width:21%}}
+
+/* ===== ترويسة بنفس ألوان الصفحة الزمردية ===== */
+header.top{background:linear-gradient(160deg,#0a3a32,#0e4d43);border-bottom:1px solid rgba(255,255,255,.2);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+header.top .gov,header.top h1{color:#fff}
+header.top .sub{color:#c3e3d8}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="logos">
-    <img id="lg1" alt="شعار الكلية">
-    <div>
-      <div class="gov">وزارة التعليم العالي والبحث العلمي</div>
-      <div class="gov">الجامعة التقنية الجنوبية</div>
-      <span class="badge">كلية البوليتكنك الناصرية</span>
-      <h1>شعبة المكتبة</h1>
-      <p class="sub">فهرس الكتب والأطاريح الجامعية</p>
+<header class="top">
+  <div class="wrap">
+    <div class="logos">
+      <img id="lg1" alt="شعار الكلية">
+      <div class="center">
+        <div class="gov">وزارة التعليم العالي والبحث العلمي</div>
+        <div class="gov">الجامعة التقنية الجنوبية</div>
+        <div class="gov">كلية البوليتكنك الناصرية</div>
+        <h1>شعبة المكتبة</h1>
+        <p class="sub">فهرس الكتب والأطاريح الجامعية</p>
+      </div>
+      <img id="lg2" alt="شعار الجامعة التقنية الجنوبية">
     </div>
-    <img id="lg2" alt="شعار الجامعة التقنية الجنوبية">
   </div>
 </header>
 
