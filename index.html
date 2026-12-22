@@ -256,7 +256,7 @@ header.top .center{min-width:0}
 
   <section>
     <h2>فيديو تعريفي</h2>
-    <div class="video"><video src="video.mp4" autoplay muted loop playsinline controls></video></div>
+    <div class="video"><video src="video.mp4" autoplay muted loop playsinline controls onerror="this.closest('section').style.display='none'"></video></div>
   </section>
 
   <section>
@@ -345,13 +345,16 @@ const LOGOS=`<img src="${L1}" alt=""><img src="${L2}" alt="">`;
 $('lg1').src=L1;$('lg2').src=L2;
 let DATA=[],view=[],cur=0,shown=PAGE,allDepts=false,st={q:'',type:'all',dept:''};
 
+let FAIL=false;
+async function need(){if(typeof XLSX!=='undefined')return;await new Promise(r=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=s.onerror=r;document.head.appendChild(s)})}
 async function load(){
   try{localStorage.removeItem('libRows2')}catch(e){}
   try{
     const r=await fetch(FILE,{cache:'no-store'});
     if(!r.ok)throw 0;
+    await need();
     DATA=parseWorkbook(XLSX,XLSX.read(await r.arrayBuffer(),{type:'array'}));
-  }catch(e){DATA=[]}
+  }catch(e){DATA=[];FAIL=true}
 }
 
 function render(){
@@ -369,7 +372,7 @@ function render(){
   $('depts').hidden=$('deptMore').hidden=!DATA.length;
   $('deptMore').textContent=allDepts?'إخفاء الأقسام ▲':'عرض كل الأقسام ▼';
   $('count').textContent=DATA.length?`عرض ${Math.min(shown,view.length)} من ${view.length} عنوان`:'';
-  $('books').innerHTML=view.length?view.slice(0,shown).map((b,i)=>`<button class="glass book" data-i="${i}"><div class="top"><span>${b.seq?'ت '+esc(b.seq):''}</span><span>${b.isThesis?'🎓':'📖'}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><div class="foot"><span>${esc(b.dept)}</span>${b.year?`<span class="copies">${esc(b.year)}</span>`:''}${b.copies?`<span class="copies">${b.copies} نسخ</span>`:''}</div></button>`).join(''):`<div class="glass empty" style="grid-column:1/-1">${DATA.length?'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح الفلاتر.':'لا توجد بيانات حالياً.'}</div>`;
+  $('books').innerHTML=view.length?view.slice(0,shown).map((b,i)=>`<button class="glass book" data-i="${i}"><div class="top"><span>${b.seq?'ت '+esc(b.seq):''}</span><span>${b.isThesis?'🎓':'📖'}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><div class="foot"><span>${esc(b.dept)}</span>${b.year?`<span class="copies">${esc(b.year)}</span>`:''}${b.copies?`<span class="copies">${b.copies} نسخ</span>`:''}</div></button>`).join(''):`<div class="glass empty" style="grid-column:1/-1">${DATA.length?'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح الفلاتر.':(FAIL?'تعذّر تحميل الفهرس. حدّث الصفحة أو تأكد من الاتصال بالإنترنت.':'لا توجد بيانات حالياً.')}</div>`;
   $('more').hidden=shown>=view.length;
 }
 const reset=()=>{shown=PAGE;render()};
