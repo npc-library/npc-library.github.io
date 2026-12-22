@@ -184,10 +184,6 @@ footer div{margin:8px 0}
     <div class="filters fold" id="depts"></div>
     <button class="btn" id="deptMore" style="margin-bottom:12px">عرض كل الأقسام ▼</button>
     <div class="small" id="count"></div>
-    <div class="btnrow" style="margin-bottom:14px">
-      <label class="btn">رفع / تحديث ملف إكسل<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label>
-      <button class="btn" id="resetUp" hidden>إلغاء الملف المرفوع</button>
-    </div>
     <div class="books" id="books"></div>
     <div style="text-align:center;margin-top:16px"><button class="btn" id="more" hidden>عرض المزيد</button></div>
     <p class="small" id="msg"></p>
@@ -267,9 +263,7 @@ $('lg1').src=L1;$('lg2').src=L2;
 let DATA=[],view=[],cur=0,shown=PAGE,allDepts=false,st={q:'',type:'all',dept:''};
 
 async function load(){
-  let saved=null;
-  try{saved=JSON.parse(localStorage.getItem('libRows2')||'null')}catch(e){}
-  if(saved&&saved.length){DATA=saved;$('resetUp').hidden=false;return}
+  try{localStorage.removeItem('libRows2')}catch(e){}
   try{
     const r=await fetch(FILE,{cache:'no-store'});
     if(!r.ok)throw 0;
@@ -292,7 +286,7 @@ function render(){
   $('depts').hidden=$('deptMore').hidden=!DATA.length;
   $('deptMore').textContent=allDepts?'إخفاء الأقسام ▲':'عرض كل الأقسام ▼';
   $('count').textContent=DATA.length?`عرض ${Math.min(shown,view.length)} من ${view.length} عنوان`:'';
-  $('books').innerHTML=view.length?view.slice(0,shown).map((b,i)=>`<button class="glass book" data-i="${i}"><div class="top"><span>${b.seq?'ت '+esc(b.seq):''}</span><span>${b.isThesis?'🎓':'📖'}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><div class="foot"><span>${esc(b.dept)}</span>${b.year?`<span class="copies">${esc(b.year)}</span>`:''}${b.copies?`<span class="copies">${b.copies} نسخ</span>`:''}</div></button>`).join(''):`<div class="glass empty" style="grid-column:1/-1">${DATA.length?'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح الفلاتر.':'لا توجد بيانات بعد. ضع ملف books.xlsx بجانب هذه الصفحة أو اضغط «رفع / تحديث ملف إكسل».'}</div>`;
+  $('books').innerHTML=view.length?view.slice(0,shown).map((b,i)=>`<button class="glass book" data-i="${i}"><div class="top"><span>${b.seq?'ت '+esc(b.seq):''}</span><span>${b.isThesis?'🎓':'📖'}</span></div><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><div class="foot"><span>${esc(b.dept)}</span>${b.year?`<span class="copies">${esc(b.year)}</span>`:''}${b.copies?`<span class="copies">${b.copies} نسخ</span>`:''}</div></button>`).join(''):`<div class="glass empty" style="grid-column:1/-1">${DATA.length?'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح الفلاتر.':'لا توجد بيانات حالياً.'}</div>`;
   $('more').hidden=shown>=view.length;
 }
 const reset=()=>{shown=PAGE;render()};
@@ -327,19 +321,6 @@ $('infoTiles').innerHTML=INFO.map((x,i)=>`<button class="tile" data-i="${i}">${x
 $('infoTiles').onclick=e=>{const t=e.target.closest('.tile');if(t){const x=INFO[t.dataset.i];open(`<h2>${x.t}</h2>${x.html}`)}};
 $('orgBtn').onclick=()=>open(`<h2>الهيكل التنظيمي للمكتبة</h2><div class="tree">${ORG.chain.map((t,i)=>`<div class="n${i===ORG.chain.length-1?' hot':''}">${esc(t)}</div><div class="l"></div>`).join('')}<div class="kids">${ORG.units.map(u=>`<div class="u"><div class="n">${esc(u.t)}</div><ul>${u.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>`);
 
-$('file').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>{
-    try{
-      DATA=parseWorkbook(XLSX,XLSX.read(r.result,{type:'array'}));
-      try{localStorage.setItem('libRows2',JSON.stringify(DATA))}catch(x){}
-      $('resetUp').hidden=false;$('msg').textContent='تم تحميل الملف وحفظه في هذا المتصفح فقط.';reset();
-    }catch(x){$('msg').textContent='تعذّر قراءة الملف. تأكد أنه بصيغة xlsx.'}
-  };
-  r.readAsArrayBuffer(f);e.target.value='';
-};
-$('resetUp').onclick=async()=>{try{localStorage.removeItem('libRows2')}catch(e){};$('resetUp').hidden=true;await load();$('msg').textContent='';reset()};
 load().then(render);
 </script>
 </body>
