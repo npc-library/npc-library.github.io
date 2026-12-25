@@ -1,73 +1,104 @@
 <!doctype html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>مكتبة كلية البوليتكنك الناصرية - الجامعة التقنية الجنوبية | فهرس الكتب والأطاريح</title>
-<meta content="شعبة المكتبة في كلية البوليتكنك الناصرية - الجامعة التقنية الجنوبية: فهرس الكتب والرسائل والأطاريح الجامعية، خدمة الاستعارة الإلكترونية، والمكتبة الإلكترونية. العراق - الناصرية - شارع بغداد." name="description"/>
-<meta content="index,follow" name="robots"/>
-<link href="https://npc-library.github.io/" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="مكتبة كلية البوليتكنك الناصرية - الجامعة التقنية الجنوبية" property="og:title"/>
-<meta content="فهرس الكتب والرسائل والأطاريح الجامعية وخدمات شعبة المكتبة." property="og:description"/>
-<meta content="https://npc-library.github.io/" property="og:url"/>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cairo:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
-<link href="style.css" rel="stylesheet"/></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مكتبة كلية البوليتكنك الناصرية | الجامعة التقنية الجنوبية</title>
+  <meta name="description" content="فهرس الكتب والأطاريح الجامعية وخدمات شعبة المكتبة في كلية البوليتكنك الناصرية، الجامعة التقنية الجنوبية.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://npc-library.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="مكتبة كلية البوليتكنك الناصرية">
+  <meta property="og:description" content="فهرس الكتب والأطاريح الجامعية وخدمات شعبة المكتبة.">
+  <meta property="og:url" content="https://npc-library.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
 <body>
-<header class="top">
-<div class="wrap">
-<div class="logos">
-<img alt="شعار الجامعة التقنية الجنوبية" id="lg2"/>
-<div class="center">
-<div class="gov">وزارة التعليم العالي والبحث العلمي</div>
-<div class="gov">الجامعة التقنية الجنوبية</div>
-<div class="gov">كلية البوليتكنك الناصرية</div>
-<h1>شعبة المكتبة</h1>
-<p class="sub">فهرس الكتب والأطاريح الجامعية</p>
-</div>
-<img alt="شعار الكلية" id="lg1"/>
-</div>
-</div>
-</header>
-<main class="wrap">
-<section class="glass notice">
-<b>الخدمات المتوفرة في الشعبة:</b>
-<span class="pill">خدمة الاستعارة الإلكترونية</span>
-<span class="pill">نظام المكتبة الإلكترونية</span>
-</section>
-<section class="glass place">
-<b>موقع الشعبة:</b> كلية البوليتكنك الناصرية - بناية قسم تقنيات شبكات وبرمجيات الحاسوب - الطابق الأول
-  </section>
-<section>
-<div class="grid4" id="infoTiles"></div>
-</section>
-<section class="btnrow">
-<button class="btn" id="orgBtn">الهيكل التنظيمي للمكتبة</button>
-<a class="btn gold" href="guide.pdf" rel="noopener" target="_blank">دليل شعبة المكتبة</a>
-</section>
+  <header class="site-header">
+    <div class="header-glow" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <img id="lg2" class="brand-logo university-logo" src="L2.webp" alt="شعار الجامعة التقنية الجنوبية" width="112" height="112">
+      <div class="brand-copy">
+        <p class="ministry">وزارة التعليم العالي والبحث العلمي</p>
+        <p class="university-name">الجامعة التقنية الجنوبية</p>
+        <p class="college-name">كلية البوليتكنك الناصرية</p>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <h1>شعبة المكتبة</h1>
+        <p class="brand-subtitle">فهرس الكتب والأطاريح الجامعية</p>
+      </div>
+      <img id="lg1" class="brand-logo college-logo" src="L1.webp" alt="شعار كلية البوليتكنك الناصرية" width="112" height="112">
+    </div>
+    <div class="header-bottom" aria-hidden="true"></div>
+  </header>
 
-<section>
-<h2>فهرس الكتب والأطاريح</h2>
-<input aria-label="بحث" class="search" id="q" placeholder="ابحث بالعنوان أو المؤلف أو القسم" type="search"/>
-<div class="grid4 stats" id="stats"></div>
-<div class="filters" id="filters"></div>
-<div class="filters fold" id="depts"></div>
-<button class="btn" id="deptMore" style="margin-bottom:12px">عرض كل الأقسام ▼</button>
-<div class="small" id="count"></div>
-<div class="books" id="books"></div>
-<div style="text-align:center;margin-top:16px"><button class="btn" hidden="" id="more">عرض المزيد</button></div>
-<p class="small" id="msg"></p>
-</section>
-</main>
-<footer>
-<div><b>إدارة المكتبة</b></div>
-<div>العراق - الناصرية - شارع بغداد</div>
-<div class="mail"><a href="mailto:fhassannour933@gmail.com">✉ fhassannour933@gmail.com</a></div>
-</footer>
-<div aria-modal="true" class="modal" id="modal" role="dialog"><div class="box"><button aria-label="إغلاق" class="x" id="close">×</button><div id="mbody"></div></div></div>
-<script defer="True" src="script.js"></script></body>
+  <main class="wrap main-content">
+    <section class="welcome-card" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> المكتبة الإلكترونية</span>
+        <h2 id="welcome-title">بوابتك إلى المعرفة الأكاديمية</h2>
+        <p>اكتشف الكتب والأطاريح الجامعية وابحث في مقتنيات مكتبة كلية البوليتكنك الناصرية بسهولة.</p>
+        <div class="service-tags">
+          <span>خدمة الاستعارة الإلكترونية</span>
+          <span>نظام المكتبة الإلكترونية</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-strip" aria-label="موقع المكتبة">
+      <span class="location-icon" aria-hidden="true">⌖</span>
+      <div><b>موقع الشعبة</b><span>كلية البوليتكنك الناصرية · بناية قسم تقنيات شبكات وبرمجيات الحاسوب · الطابق الأول</span></div>
+    </section>
+
+    <section class="quick-info" aria-label="معلومات المكتبة">
+      <div class="info-grid" id="infoTiles"></div>
+    </section>
+
+    <nav class="resource-actions" aria-label="روابط ومعلومات المكتبة">
+      <button class="action-button action-outline" id="orgBtn" type="button"><span class="action-symbol" aria-hidden="true">▦</span> الهيكل التنظيمي للمكتبة</button>
+      <a class="action-button action-gold" href="guide.pdf" target="_blank" rel="noopener"><span class="action-symbol" aria-hidden="true">↗</span> دليل شعبة المكتبة</a>
+    </nav>
+
+    <section class="catalog-section" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">فهرس المكتبة</span>
+          <h2 id="catalog-title">الكتب والأطاريح</h2>
+          <p>ابحث بعنوان الكتاب أو اسم المؤلف، أو اختر القسم الذي تريد تصفحه.</p>
+        </div>
+        <span class="catalog-emblem" aria-hidden="true">⌕</span>
+      </div>
+
+      <label class="search-wrap" for="q">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input class="search" id="q" type="search" placeholder="ابحث بالعنوان أو المؤلف أو القسم" autocomplete="off">
+        <span class="search-hint">بحث فوري</span>
+      </label>
+
+      <div class="stats-grid" id="stats" aria-live="polite"></div>
+      <div class="filter-heading"><h3>تصفية الفهرس</h3><span>اختر نوع المادة أو القسم</span></div>
+      <div class="filters type-filters" id="filters"></div>
+      <div class="filters department-filters fold" id="depts"></div>
+      <button class="show-departments" id="deptMore" type="button">عرض كل الأقسام <span aria-hidden="true">⌄</span></button>
+      <div class="results-line"><p class="small" id="count" aria-live="polite"></p></div>
+      <div class="books" id="books"></div>
+      <div class="load-more-wrap"><button class="action-button action-outline" id="more" type="button" hidden>عرض المزيد</button></div>
+      <p class="small" id="msg"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><strong>شعبة المكتبة</strong><span>كلية البوليتكنك الناصرية · الجامعة التقنية الجنوبية</span></div>
+      <div class="footer-contact"><span>العراق · الناصرية · شارع بغداد</span><a href="mailto:fhassannour933@gmail.com">fhassannour933@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="تفاصيل الكتاب">
+    <div class="box"><button class="x" id="close" type="button" aria-label="إغلاق">×</button><div id="mbody"></div></div>
+  </div>
+</body>
 </html>
